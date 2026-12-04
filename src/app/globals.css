@@ -1,0 +1,56 @@
+:root {
+  --bg: #F3F1E8;
+  --band-alt: #EAE7DC;
+  --surface-hover: #E2DED1;
+  --ink: #181716;
+  --ink-muted: #504D47;
+  --ink-subtle: #827E75;
+  --hairline: #D6D2C4;
+  --hairline-strong: #B0AB9C;
+
+  --spec-1: #2E8B7E;
+  --spec-2: #6A4B7C;
+  --spec-3: #A83E2B;
+  --spec-4: #C97A3D;
+  --spec-5: #D8AE3B;
+  --spec-6: #3A7A45;
+
+  --spectrum-hard: linear-gradient(
+    90deg,
+    var(--spec-1) 0% 16.66%,
+    var(--spec-2) 16.66% 33.33%,
+    var(--spec-3) 33.33% 50%,
+    var(--spec-4) 50% 66.66%,
+    var(--spec-5) 66.66% 83.33%,
+    var(--spec-6) 83.33% 100%
+  );
+}
+
+html.dark {
+  --bg: #111110;
+  --band-alt: #181715;
+  --surface-hover: #21201D;
+  --ink: #F2EFE6;
+  --ink-muted: #A4A096;
+  --ink-subtle: #706C64;
+  --hairline: #282622;
+  --hairline-strong: #403E38;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
