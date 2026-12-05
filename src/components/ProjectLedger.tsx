@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { ChromaticFrame } from './ChromaticFrame'
 import type { Project } from '@/data/portfolio'
 
 interface ProjectLedgerProps {
@@ -53,54 +54,56 @@ export default function ProjectLedger({ projects }: ProjectLedgerProps) {
               }`}
             >
               <div className="overflow-hidden">
-                <div className="pb-6 pt-4 px-4 -mx-4 bg-[var(--bg)] border-t border-[var(--hairline)]">
-                  {isExpanded && (
-                    <>
-                      <div className="flex items-center gap-1.5 mb-4">
-                        <div
-                          className="h-[5px] flex-1"
-                          style={{ background: 'var(--spectrum-hard)' }}
-                        />
-                        <div className="w-[3px] h-[11px] bg-[var(--ink)]" />
-                      </div>
-                      
-                      <div className="space-y-4">
-                        <div>
-                          <p className="text-[15px] leading-[1.65] text-[var(--ink-muted)] max-w-[58ch]">
-                            {project.architecture}
-                          </p>
+                {isExpanded && (
+                  <div className="pb-6 pt-4 px-4 -mx-4">
+                    <ChromaticFrame active={true} idleSpeed={0} activeSpeed={0.35} thickness={0.018}>
+                      <div className="bg-[var(--bg)] p-5 sm:p-6">
+                        <div className="flex items-center gap-1.5 mb-4">
+                          <div
+                            className="h-[5px] flex-1"
+                            style={{ background: 'var(--spectrum-hard)' }}
+                          />
+                          <div className="w-[3px] h-[11px] bg-[var(--ink)]" />
                         </div>
                         
-                        <div>
-                          <ul className="space-y-1.5 text-[13.5px] text-[var(--ink-muted)]">
-                            {project.keyDetails.map((detail, idx) => (
-                              <li key={idx}>{detail}</li>
-                            ))}
-                          </ul>
-                        </div>
-                        
-                        <div className="mt-4 pt-3.5 border-t border-[var(--hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-subtle)]">
-                            {project.stack.join(' · ')}
+                        <div className="space-y-4">
+                          <div>
+                            <p className="text-[15px] leading-[1.65] text-[var(--ink-muted)] max-w-[58ch]">
+                              {project.architecture}
+                            </p>
                           </div>
-                          <div className="flex items-center gap-3">
-                            {project.links.map((link, idx) => (
-                              <a
-                                key={idx}
-                                href={link.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink)] hover:underline"
-                              >
-                                {link.label} ↗
-                              </a>
-                            ))}
+                          
+                          <div>
+                            <ul className="space-y-1.5 text-[13.5px] text-[var(--ink-muted)]">
+                              {project.keyDetails.map((detail, idx) => (
+                                <li key={idx}>{detail}</li>
+                              ))}
+                            </ul>
+                          </div>
+                          
+                          <div className="mt-4 pt-3.5 border-t border-[var(--hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-subtle)]">
+                              {project.stack.join(' · ')}
+                            </div>
+                            <div className="flex items-center gap-3">
+                              {project.links.map((link, idx) => (
+                                <a
+                                  key={idx}
+                                  href={link.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink)] hover:underline"
+                                >
+                                  {link.label} ↗
+                                </a>
+                              ))}
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </>
-                  )}
-                </div>
+                    </ChromaticFrame>
+                  </div>
+                )}
               </div>
             </div>
           </div>
