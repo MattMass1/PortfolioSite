@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
+import SmoothScroll from '@/components/SmoothScroll'
 import './globals.css'
 
 const geistSans = Geist({
@@ -54,6 +55,8 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased bg-[var(--bg)] text-[var(--ink)]">
+        <div className="paper-grain" aria-hidden="true" />
+        <SmoothScroll />
         {children}
       </body>
     </html>

@@ -30,7 +30,7 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="h-full px-3.5 sm:px-4 border-l border-[var(--hairline)] font-mono text-[11px] uppercase tracking-[0.09em] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] inline-flex items-center gap-2 shrink-0"
+      className="h-full px-3.5 sm:px-4 border-l border-[var(--hairline)] font-mono text-[11px] uppercase tracking-[0.09em] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] focus-visible:outline-offset-[-2px] inline-flex items-center gap-2 shrink-0"
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
     >
       {mounted && isDark ? (

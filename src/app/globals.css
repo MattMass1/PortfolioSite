@@ -1,13 +1,22 @@
 :root {
   --bg: #F3F1E8;
-  --band-alt: #EAE7DC;
-  --surface-hover: #E2DED1;
-  --ink: #181716;
-  --ink-muted: #504D47;
+  --band-alt: #EAE6D9;
+  --surface-hover: #E1DCCB;
+  --ink: #161514;
+  --ink-muted: #4E4B45;
   --ink-subtle: #6E6A62;
-  --hairline: #D6D2C4;
-  --hairline-strong: #B0AB9C;
+  --hairline: #D5D0C1;
+  --hairline-strong: #ACA798;
 
+  /* Full-bleed inverted architectural ink band */
+  --invert-bg: #161514;
+  --invert-surface: #1F1E1C;
+  --invert-ink: #F3F1E8;
+  --invert-muted: #ACA89E;
+  --invert-subtle: #827E75;
+  --invert-hairline: #2C2A27;
+
+  /* 6-band desaturated archival print spectrum (matte ink, ZERO neon) */
   --spec-1: #2E8B7E;
   --spec-2: #6A4B7C;
   --spec-3: #A83E2B;
@@ -24,17 +33,35 @@
     var(--spec-5) 66.66% 83.33%,
     var(--spec-6) 83.33% 100%
   );
+
+  --spectrum-vertical: linear-gradient(
+    180deg,
+    var(--spec-1) 0% 16.66%,
+    var(--spec-2) 16.66% 33.33%,
+    var(--spec-3) 33.33% 50%,
+    var(--spec-4) 50% 66.66%,
+    var(--spec-5) 66.66% 83.33%,
+    var(--spec-6) 83.33% 100%
+  );
 }
 
 html.dark {
-  --bg: #111110;
-  --band-alt: #181715;
+  --bg: #10100F;
+  --band-alt: #171614;
   --surface-hover: #21201D;
-  --ink: #F2EFE6;
-  --ink-muted: #ABA79D;
-  --ink-subtle: #8C887F;
+  --ink: #F3F0E6;
+  --ink-muted: #ACA89E;
+  --ink-subtle: #8D8980;
   --hairline: #282622;
-  --hairline-strong: #403E38;
+  --hairline-strong: #44413B;
+
+  /* Elevated warm-stone contrast plate in dark mode */
+  --invert-bg: #1D1C19;
+  --invert-surface: #25231F;
+  --invert-ink: #F3F0E6;
+  --invert-muted: #B2AEA4;
+  --invert-subtle: #8D8980;
+  --invert-hairline: #312F2A;
 }
 
 @tailwind base;
@@ -48,6 +75,8 @@ html {
 
 body {
   overflow-x: clip;
+  background-color: var(--bg);
+  color: var(--ink);
 }
 
 ::selection {
@@ -60,8 +89,65 @@ body {
   outline-offset: 2px;
 }
 
+/* Fixed GPU-safe 300gsm archival cotton paper grain overlay */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.042;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 240px 240px;
+}
+
+html.dark .paper-grain {
+  opacity: 0.032;
+  mix-blend-mode: screen;
+}
+
+/* Kinetic editorial scroll reveals (transform + opacity only) */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Poster-2 horizontal spectrum bar wipe */
+@keyframes spectrumWipe {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-spectrum-wipe {
+  transform-origin: left center;
+  animation: spectrumWipe 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-spectrum-wipe {
+    animation: none;
   }
 }

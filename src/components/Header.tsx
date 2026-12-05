@@ -56,7 +56,7 @@ export default function Header() {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
-            className="md:hidden h-full px-3.5 border-l border-[var(--hairline)] font-mono text-[11px] uppercase tracking-[0.09em] text-[var(--ink)] hover:bg-[var(--surface-hover)] transition-colors inline-flex items-center gap-1.5"
+            className="md:hidden h-full px-3.5 border-l border-[var(--hairline)] font-mono text-[11px] uppercase tracking-[0.09em] text-[var(--ink)] hover:bg-[var(--surface-hover)] focus-visible:outline-offset-[-2px] transition-colors inline-flex items-center gap-1.5"
           >
             <span>MENU</span>
             <span className="w-3 text-center">{menuOpen ? '−' : '+'}</span>

@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@paper-design/shaders-react": "^0.0.84",
+    "lenis": "^1.3.30",
     "next": "^15.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
