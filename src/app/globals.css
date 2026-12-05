@@ -4,7 +4,7 @@
   --surface-hover: #E2DED1;
   --ink: #181716;
   --ink-muted: #504D47;
-  --ink-subtle: #827E75;
+  --ink-subtle: #6E6A62;
   --hairline: #D6D2C4;
   --hairline-strong: #B0AB9C;
 
@@ -31,8 +31,8 @@ html.dark {
   --band-alt: #181715;
   --surface-hover: #21201D;
   --ink: #F2EFE6;
-  --ink-muted: #A4A096;
-  --ink-subtle: #706C64;
+  --ink-muted: #ABA79D;
+  --ink-subtle: #8C887F;
   --hairline: #282622;
   --hairline-strong: #403E38;
 }
@@ -43,6 +43,11 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
 }
 
 ::selection {
@@ -53,4 +58,10 @@ html {
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

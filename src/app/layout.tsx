@@ -15,8 +15,15 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Matthew - AI & Systems Builder',
-  description: 'Building HIPAA-conscious clinical AI tooling and web infrastructure for Bay Area Chest Physicians, alongside multi-client personal apps and local LLM workflows.',
+  title: 'Matthew | AI & Systems Builder',
+  description:
+    'Building HIPAA-conscious clinical AI tooling and web infrastructure for Bay Area Chest Physicians, alongside multi-client personal apps and local LLM workflows.',
+  openGraph: {
+    title: 'Matthew | AI & Systems Builder',
+    description:
+      'Production healthcare AI systems, web infrastructure, and multi-client personal software in Tampa, FL.',
+    type: 'website',
+  },
 }
 
 export default function RootLayout({
@@ -25,22 +32,28 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                const theme = localStorage.getItem('theme');
-                if (theme === 'dark') {
-                  document.documentElement.classList.add('dark');
-                }
+                try {
+                  var theme = localStorage.getItem('theme');
+                  if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                  }
+                } catch (e) {}
               })();
             `,
           }}
         />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} font-[family-name:var(--font-geist-sans)] antialiased bg-[var(--bg)] text-[var(--ink)]`}>
+      <body className="font-sans antialiased bg-[var(--bg)] text-[var(--ink)]">
         {children}
       </body>
     </html>
