@@ -38,7 +38,7 @@ export default function Home() {
               </h1>
               
               <p className="mt-6 text-[15px] leading-[1.65] text-[var(--ink-muted)] max-w-[54ch]">
-                I'm Matthew — a developer in Tampa, FL building HIPAA-conscious clinical AI tooling and web infrastructure for Bay Area Chest Physicians, alongside multi-client personal apps and local LLM workflows.
+                I'm Matthew - a developer in Tampa, FL building HIPAA-conscious clinical AI tooling and web infrastructure for Bay Area Chest Physicians, alongside multi-client personal apps and local LLM workflows.
               </p>
               
               {/* Action Row */}
@@ -217,12 +217,12 @@ export default function Home() {
                 <div className="space-y-2 text-[13.5px] text-[var(--ink-muted)]">
                   <div>
                     <span className="font-semibold text-[var(--ink)]">B.S. Business Analytics & Information Systems</span>
-                    {' — '}
+                    {' - '}
                     University of South Florida (2027)
                   </div>
                   <div>
                     <span className="font-semibold text-[var(--ink)]">Applied AI / RAG Certification</span>
-                    {' — '}
+                    {' - '}
                     DeepLearning.AI
                   </div>
                 </div>

@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Matthew — AI & Systems Builder',
+  title: 'Matthew - AI & Systems Builder',
   description: 'Building HIPAA-conscious clinical AI tooling and web infrastructure for Bay Area Chest Physicians, alongside multi-client personal apps and local LLM workflows.',
 }
 

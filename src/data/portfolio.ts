@@ -49,7 +49,7 @@ export const projects: Project[] = [
   },
   {
     id: 'bay-area-chest',
-    title: 'Bay Area Chest Physicians — Web & Clinical AI',
+    title: 'Bay Area Chest Physicians - Web & Clinical AI',
     category: 'HEALTHCARE / INFRA',
     year: '2025–2026',
     summary: 'Production Next.js web migration, M365 email hardening, and HIPAA-conscious patient intake and billing automations.',
